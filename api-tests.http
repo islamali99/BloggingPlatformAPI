@@ -1,0 +1,104 @@
+### Get All Posts
+GET https://localhost:5001/posts
+
+###
+
+### Get All Posts with Search Term
+GET https://localhost:5001/posts?term=tech
+
+###
+
+### Get Single Post
+GET https://localhost:5001/posts/1
+
+###
+
+### Create Blog Post
+POST https://localhost:5001/posts
+Content-Type: application/json
+
+{
+  "title": "My First Blog Post",
+  "content": "This is the content of my first blog post.",
+  "category": "Technology",
+  "tags": ["Tech", "Programming"]
+}
+
+###
+
+### Create Another Blog Post
+POST https://localhost:5001/posts
+Content-Type: application/json
+
+{
+  "title": "Learning C# and .NET",
+  "content": "Today I learned about building RESTful APIs with .NET. It's amazing how easy it is to create a fully functional API with Entity Framework Core.",
+  "category": "Technology",
+  "tags": ["CSharp", "DotNet", "Learning"]
+}
+
+###
+
+### Update Blog Post
+PUT https://localhost:5001/posts/1
+Content-Type: application/json
+
+{
+  "title": "My Updated Blog Post",
+  "content": "This is the updated content of my first blog post.",
+  "category": "Technology",
+  "tags": ["Tech", "Programming", "Updated"]
+}
+
+###
+
+### Delete Blog Post
+DELETE https://localhost:5001/posts/1
+
+###
+
+### Test Validation - Missing Title
+POST https://localhost:5001/posts
+Content-Type: application/json
+
+{
+  "content": "Content without a title",
+  "category": "Technology",
+  "tags": ["Test"]
+}
+
+###
+
+### Test Validation - Empty Content
+POST https://localhost:5001/posts
+Content-Type: application/json
+
+{
+  "title": "Title without content",
+  "content": "",
+  "category": "Technology",
+  "tags": ["Test"]
+}
+
+###
+
+### Test 404 - Get Non-existent Post
+GET https://localhost:5001/posts/9999
+
+###
+
+### Test 404 - Update Non-existent Post
+PUT https://localhost:5001/posts/9999
+Content-Type: application/json
+
+{
+  "title": "Updated Title",
+  "content": "Updated content",
+  "category": "Technology",
+  "tags": ["Test"]
+}
+
+###
+
+### Test 404 - Delete Non-existent Post
+DELETE https://localhost:5001/posts/9999
